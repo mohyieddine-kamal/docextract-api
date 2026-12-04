@@ -4,7 +4,7 @@ import uuid
 
 from database import get_db
 from models import Extraction, ExtractionStatus
-from shemas import ExtractionOut,ExtractionListOut
+from schemas import ExtractionOut,ExtractionListOut
 from services.extraction import ExtractionError, extract
 
 from auth import require_api_key
