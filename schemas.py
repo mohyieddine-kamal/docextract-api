@@ -1,19 +1,16 @@
-from pydantic import BaseModel
 import uuid
-from models import ExtractionStatus
 from datetime import datetime
 from typing import Optional
-from typing import List
-from enum import Enum
 
-class DatabaseStatus(str, Enum):
-    ok = "ok"
-    unreachable = "unreachable"
+from pydantic import BaseModel, ConfigDict
 
+from models import ExtractionStatus
 
 
 class ExtractionOut(BaseModel):
-    id:uuid.UUID
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
     filename: str
     content_type: str
     status: ExtractionStatus
@@ -21,15 +18,9 @@ class ExtractionOut(BaseModel):
     error_message: Optional[str] = None
     created_at: datetime
 
-    class Config:
-        from_attributes = True
 
 class ExtractionListOut(BaseModel):
     total: int
     page: int
     page_size: int
-    items: List[ExtractionOut]
-
-class HealthOut(BaseModel):
-    status: str
-    database: DatabaseStatus
+    items: list[ExtractionOut]
