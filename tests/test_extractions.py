@@ -76,3 +76,10 @@ def test_wrong_api_key():
     with TestClient(app) as client:
         response = upload(client, headers={"x-api-key": "wrong-key"})
     assert response.status_code == 401
+
+
+def test_root_redirects_to_docs():
+    with TestClient(app) as client:
+        response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
